@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Poppins, sans-serif; }
+    body { background: linear-gradient(to right, blue, black); color: white; }
+    header {
+        background: #16181d; padding: 15px; display: flex; justify-content: center; gap: 20px;
+        position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    header button {
+        padding: 10px 20px; border: none; background: #00aaff; color: white;
+        border-radius: 8px; font-size: 16px; transition: 0.3s;
+    }
+    header button:hover { background: #0088cc; transform: scale(1.05); }
+    section { padding: 25px; text-align: center; display: none; animation: fade 0.5s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+    #home {
+        display: block; padding: 25px; min-height: 100vh; background: url("sandbox:/mnt/data/8bf4cd98-bab0-4da7-bf42-a0a20413a4f2.jpg") no-repeat center/cover;
+    }
+    .profile-img {
+        width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-top: 15px;
+        border: 3px solid white; box-shadow: 0 0 20px rgba(255,255,255,0.4); cursor: pointer; transition: 0.3s;
+    }
+    .profile-img:hover { transform: scale(1.05); }
+    .details-box {
+        margin-top: 20px; padding: 15px; background: #1c1f25; border-radius: 10px; display: none;
+        animation: fade 0.5s ease; text-align: left; max-width: 400px; margin: auto;
+        box-shadow: 0 0 15px rgba(0,150,255,0.3);
+    }
+    .details-box p { margin: 8px 0; font-size: 16px; }
+    button.view-btn { margin-top: 10px; background: #ff9900; }
+    button.view-btn:hover { background: white; color: black; }
+    .modal {
+        display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+        justify-content: center; align-items: center; z-index: 999;
+    }
+    .modal img { width: 80%; max-width: 400px; border-radius: 10px; animation: zoom 0.3s ease; }
+    @keyframes zoom { from { transform: scale(0.5); opacity: 0;} to { transform: scale(1); opacity: 1;} }
+</style>
+</head>
+<body>
+<header>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+</header>
+<section id="home">
+    <h1>Welcome to My Portfolio</h1>
+    <p style="margin-top: 10px; font-size: 18px;">Explore my personal information and details.</p>
+</section>
+<section id="about">
+    <h2>About Me</h2>
+    <img src="your-profile.jpg" class="profile-img" onclick="openModal()">
+    <p>This section contains more information about me.</p>
+    <p>Click the Circle shape to show the image and enlarge. </p>
+    <button class="view-btn" onclick="toggleDetails()">View Details</button>
+    <div class="details-box" id="detailsBox">
+        <h3>Personal Information</h3>
+        <p><strong>Name:</strong>Gian Axel Betasolo</p>
+        <p><strong>Address:</strong>JP RIZAL, Bagumbong jalajala rizal, sitio pulong monico</p>
+        <p><strong>Grade Level:</strong>1st year college</p>
+        <p><strong>Course/Program:</strong>Bachelor of Science in Information Technology</p>
+        <p><strong>Contact:</strong>+639943515879</p>
+        <p><strong>Email:</strong>betasologianaxel4@gmail.com</p>
+    </div>
+</section>
+<div class="modal" id="imgModal" onclick="closeModal()">
+    <img id="modalImg" src="https://img.sanishtech.com/u/2045043f0573bb8146b55fe783a629cf.jpg">
+</div>
+<script>
+function showSection(sectionId) {
+    document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+    document.getElementById(sectionId).style.display = "block";
+}
+function toggleDetails() {
+    let box = document.getElementById("detailsBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+function openModal() {
+    document.getElementById("imgModal").style.display = "flex";
+}
+function closeModal() {
+    document.getElementById("imgModal").style.display = "none";
+}
+</script>
+</body>
+</html>
